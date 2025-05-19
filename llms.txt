@@ -1,0 +1,60 @@
+# Tiltguard
+
+> Tiltguard is a free, open-source poker session and bankroll guard for Windows, macOS and Linux that tracks session time, stop-loss and tilt signals and tells you when to take a break.
+
+Tiltguard is a desktop app for poker players who want to keep to the plan they made before sitting down. The player sets four limits once: session length, stop-loss, sessions a week and a monthly deposit limit. During a session a ring shows time played against the plan and the stop-loss used. When the player's own play drifts from their usual (big pots lost close together, a faster pace, a higher VPIP), Tiltguard shows a signal, and after three signals within an hour it suggests a 10-minute break.
+
+The bankroll screen applies one rule: keep a fixed number of 100 bb buy-ins behind the stake (40 by default, adjustable from 20 to 100). A stake ladder shows when to move up and when to move down. Example: $2,340 is 46.8 buy-ins at NL50, $340 above the $2,000 line and $1,660 short of NL100.
+
+Tiltguard is a reminder, not a block and not a treatment. It does not close the poker client, sit the player out, stop deposits or lock the computer. It gives no advice on how to play a hand, does not read the screen, draws no overlay on the table, does not click in the client and keeps no statistics on other players. Most features use no poker-room data; hand histories are optional and reading them during play is off until the user turns it on for a room that allows it.
+
+## Key facts
+
+- Price: free, no ads, no account, no paid tier
+- License: MIT
+- Platforms: Windows 10 / 11 (x64), macOS 12+ (Apple Silicon and Intel), Linux x64 (AppImage and .deb)
+- Version: 1.0.0 (2026-11-27)
+- Offline/privacy: one local SQLite file, no cloud, no telemetry; the only network request is a daily update check that can be switched off
+- Built with: Tauri 2, Rust, SQLite, TypeScript
+- Audience: adults (18+); for study and for use where online poker is legal
+- Default limits in the examples: 2 h per session, stop-loss 100 bb (one buy-in), 5 sessions a week, deposits $300 a month
+- Poker rooms, at the time of writing (late 2026): GGPoker, CoinPoker and WPT Global ban third-party tools beside the client; PokerStars permits only tools on its published list and Tiltguard is not on it; partypoker bans tracker HUDs; iPoker, WPN/ACR, 888poker and Winamax are reported to allow trackers (not confirmed on the rooms' own pages). Rules change; users should read the room's own rules
+- Not affiliated with PokerStars, GGPoker or any poker room
+
+## Features
+
+- Session ring: time played against the planned session length, with the stop-loss as an inner ring
+- Result line for the session with a dot for every big pot lost
+- Signals measured against the player's own history: time, stop-loss, three big pots (15 bb or more) lost within 20 minutes, pace, VPIP this hour
+- Break suggestion after three signals in an hour (adjustable from one to five)
+- Break screen: a 10-minute countdown ring while the session clock is paused
+- Stop-loss steps: a quiet line at 50%, one nudge at 80%, the session ends at 100% and Tiltguard rests until the next day
+- Bankroll over the year and a stake ladder under the buy-in rule
+- Five-week calendar: one circle per session sized by time played, two circles for a session with a break
+- Four limits; lowering a limit works at once, raising one takes 24 hours
+- Three modes per room: Timer only, After the session (import), Live (reads new hand-history files while you play, only where the room allows it)
+- CSV export and one-step deletion of all data
+
+## Common questions
+
+- Is Tiltguard free? — Yes. It is free and open source under the MIT licence, with no account and no advertising.
+- What is a stop-loss in poker? — It is the amount you agree to lose in one session before you stop. Tiltguard starts at one buy-in (100 bb) and lets you change it.
+- How many buy-ins do I need for NL50? — With the default 40 buy-in rule you need $2,000, because one buy-in at NL50 is $50.
+- How do I stop tilting in poker? — Decide when you will stop before the session starts and have something remind you; Tiltguard does that with a session length, a stop-loss and a break suggestion.
+- Does Tiltguard work with PokerStars or GGPoker? — Partly. The timer, limits and bankroll work everywhere; on rooms that do not allow tools beside the client, Tiltguard imports hand histories after the session or runs as a timer only.
+- Can Tiltguard get a poker account closed? — It depends on the room and the mode; no outcome is promised. Importing after the session is accepted practically everywhere, and some rooms prohibit any third-party software while their client is open.
+- Does Tiltguard give advice during a hand? — No. It only ever suggests a pause or the end of the session.
+- Can Tiltguard block the poker client or deposits? — No. It reminds; for a real block use the room's own limits, time-outs and self-exclusion.
+- Where is the data stored? — On the user's computer in one local file; nothing is uploaded.
+- Can Tiltguard help with a gambling problem? — Not on its own. People who are worried should contact BeGambleAware (begambleaware.org), GamCare (gamcare.org.uk) or 1-800-GAMBLER in the United States.
+
+## Links
+
+- [README](https://github.com/CrushCraneModify/poker-tiltguard#readme): the signals, the stop-loss steps, the bankroll rule, room rules, download and FAQ
+- [Download](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest): Windows installer and portable zip, macOS universal DMG, Linux AppImage and .deb, SHA256SUMS.txt
+- [Design notes](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/design/DESIGN.md): palette, screens and the list of things to verify before publishing
+- [README en español](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/README.es.md): Spanish version of the README
+- [README بالعربية](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/README.ar.md): Arabic (right-to-left) version of the README
+- [README हिन्दी में](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/README.hi.md): Hindi version of the README
+- [README 简体中文版](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/README.zh-CN.md): Simplified Chinese version of the README
+- [README ภาษาไทย](https://github.com/CrushCraneModify/poker-tiltguard/blob/main/README.th.md): Thai version of the README
