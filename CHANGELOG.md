@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to Tiltguard are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-27
+
+### Added
+- Today screen: a session ring with time played against the planned length and the stop-loss as an inner ring, the result of the session as one line with a dot for every big pot lost, and tiles for time, stop-loss and hands.
+- Signals measured against your own history: three big pots (15 bb or more) lost within 20 minutes, pace against your usual time per decision, VPIP this hour against your average at the stake. Rows stay quiet until a signal arrives.
+- Break suggestion after three signals within an hour (adjustable from one to five), with "Not now".
+- Break screen: a 10-minute countdown ring (5 or 15 minutes optional) while the session clock is paused, with three small things to do.
+- Stop-loss steps: a quiet line at 50%, one nudge at 80%, the session ends at 100% and Tiltguard rests until the next day.
+- Check-in before a session: three questions about sleep, mood and the time you have.
+- Bankroll screen: bankroll over the year, a stake ladder and the buy-in rule (40 by default, 20 to 100).
+- Sessions screen: a five-week calendar with one circle per session sized by time played, two circles for a session with a break, session cards and a summary of sessions, breaks and sessions over plan.
+- Limits screen: session length, stop-loss, sessions a week and a monthly deposit limit that you log yourself. Lowering a limit works at once, raising one takes 24 hours.
+- Three modes per poker room: Timer only, After the session (import), Live (reads new hand-history files while you play, off until you turn it on).
+- A dated list of room rules that sets the default mode for each room.
+- Settings: desktop notification, results in big blinds or dollars, open at start-up, CSV export, delete everything.
+- Windows installer and portable zip, macOS universal DMG, Linux AppImage and .deb.
+
+[Unreleased]: https://github.com/CrushCraneModify/poker-tiltguard/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/CrushCraneModify/poker-tiltguard/releases/tag/v1.0.0

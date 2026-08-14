@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community chat — quick help
+    url: https://github.com/DISCORD_INVITE
+    about: Fastest way to get help with limits, signals and hand-history folders.
+  - name: Ideas and votes
+    url: https://github.com/CrushCraneModify/poker-tiltguard/discussions/categories/ideas
+    about: Suggest and upvote features.
+  - name: Security vulnerability
+    url: https://github.com/CrushCraneModify/poker-tiltguard/security/advisories/new
+    about: Please report security issues privately.
+  - name: Worried about your own play?
+    url: https://www.begambleaware.org
+    about: Free, confidential help. Also gamcare.org.uk, and 1-800-GAMBLER in the United States.

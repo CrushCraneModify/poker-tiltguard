@@ -1,0 +1,57 @@
+name: Bug report
+description: Something is not working in Tiltguard
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please search [existing issues](https://github.com/CrushCraneModify/poker-tiltguard/issues) first.
+        Tip: *Settings → Copy diagnostics* fills most fields below. It contains no results, no bankroll figures and no screen names.
+        Please do not attach raw hand histories. If a file is needed, remove player names first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected and what you got.
+      placeholder: "1. Started a session at 20:14  2. Took a 10-minute break at 1 h 28 m  3. After the break the ring shows 1 h 38 m, so the break was counted as play"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Session timer / ring, Stop-loss, Signals, Break screen, Bankroll / stake ladder, Sessions calendar, Limits, Hand-history import, Settings / data export, Installer / updates, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode for the room
+      options: [Timer only, After the session, Live, Not related to a room]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, macOS (Apple Silicon), macOS (Intel), Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tiltguard version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: room
+    attributes:
+      label: Poker room and game (only for hand-history problems)
+      description: Room or network, game type and the client language.
+      placeholder: "888poker, NL50 6-max cash, English client"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostics / log
+      render: shell

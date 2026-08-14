@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a feature or improvement for Tiltguard
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: "I play tournaments, so a stop-loss in big blinds does not fit. I would like to set it in buy-ins…"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work? For a new hand-history format, name the room and say whether its rules allow reading the files during play or only afterwards.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and Discussions
+          required: true
+        - label: The idea keeps all data on the user's computer
+          required: true
+        - label: The idea does not read the poker client's window, click in it, give advice on a hand or keep statistics on other players
+          required: true

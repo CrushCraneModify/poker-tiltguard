@@ -1,0 +1,115 @@
+{
+  "_comment": "Run from the workspace root: python _design-system/render.py tiltguard [job]  (or from the repo root: python design/render.py . [job]). Run python design/marketing/gen_banner.py first if the banner changed.",
+  "jobs": [
+    {
+      "name": "shot-today",
+      "type": "png",
+      "src": "design/app.html#screen=today",
+      "out": "assets/screenshots/poker-session-timer-stop-loss-tilt-signals.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "shot-break",
+      "type": "png",
+      "src": "design/app.html#screen=break",
+      "out": "assets/screenshots/poker-tilt-break-timer.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "shot-sessions",
+      "type": "png",
+      "src": "design/app.html#screen=sessions",
+      "out": "assets/screenshots/poker-session-history-calendar.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "shot-bankroll",
+      "type": "png",
+      "src": "design/app.html#screen=bankroll",
+      "out": "assets/screenshots/poker-bankroll-tracker-stake-ladder.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "shot-limits",
+      "type": "png",
+      "src": "design/app.html#screen=limits",
+      "out": "assets/screenshots/poker-stop-loss-session-limits.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "shot-settings",
+      "type": "png",
+      "src": "design/app.html#screen=settings",
+      "out": "assets/screenshots/tiltguard-settings-hand-histories-privacy.png",
+      "w": 1280,
+      "h": 800,
+      "scale": 2
+    },
+    {
+      "name": "gif-today",
+      "type": "gif",
+      "src": "design/app.html#screen=today&demo=today",
+      "out": "assets/gifs/poker-session-timer-tilt-signals.gif",
+      "w": 1280,
+      "h": 800,
+      "dur": 7000,
+      "fps": 12,
+      "out_w": 960,
+      "colors": 128
+    },
+    {
+      "name": "gif-break",
+      "type": "gif",
+      "src": "design/app.html#screen=today&demo=break",
+      "out": "assets/gifs/poker-tilt-break-reminder.gif",
+      "w": 1280,
+      "h": 800,
+      "dur": 7000,
+      "fps": 12,
+      "out_w": 960,
+      "colors": 128
+    },
+    {
+      "name": "gif-bankroll",
+      "type": "gif",
+      "src": "design/app.html#screen=bankroll&demo=bankroll",
+      "out": "assets/gifs/poker-bankroll-stake-ladder-move-down.gif",
+      "w": 1280,
+      "h": 800,
+      "dur": 6000,
+      "fps": 12,
+      "out_w": 960,
+      "colors": 128
+    },
+    {
+      "name": "banner-png",
+      "type": "png",
+      "src": "design/marketing/banner.html",
+      "out": "assets/banner.png",
+      "w": 1280,
+      "h": 400,
+      "scale": 2,
+      "t": 2000,
+      "dur": 9000
+    },
+    {
+      "name": "social",
+      "type": "png",
+      "src": "design/marketing/social.html",
+      "out": "assets/social-preview.png",
+      "w": 1280,
+      "h": 640,
+      "scale": 1
+    }
+  ]
+}

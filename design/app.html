@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiltguard — app UI (all screens, #screen=today|break|sessions|bankroll|limits|settings)</title>
+<link rel="stylesheet" href="tiltguard.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="mark"><i></i></div><div class="brand">Tiltguard</div>
+  <div class="nav">
+    <a data-s="today" href="#screen=today">Today</a><a data-s="sessions" href="#screen=sessions">Sessions</a><a data-s="bankroll" href="#screen=bankroll">Bankroll</a><a data-s="limits" href="#screen=limits">Limits</a>
+  </div>
+  <div class="sp"></div>
+  <div class="who">Good evening, Sam</div>
+  <a class="gear" href="#screen=settings" data-i="sliders" title="Settings"></a>
+  <div class="ctl">
+    <span><svg width="10" height="10"><path d="M0 5h10" stroke="currentColor" stroke-width="1.2"/></svg></span>
+    <span><svg width="10" height="10"><rect x=".6" y=".6" width="8.8" height="8.8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+    <span><svg width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1.2"/></svg></span>
+  </div>
+</div>
+
+<div class="stage">
+
+  <!-- ===================== TODAY (main, approved reference) ===================== -->
+  <section class="screen" id="s-today">
+    <div class="card session">
+      <div class="h"><b>Tonight's session</b><span class="live"><i></i>NL50 · started 20:14</span></div>
+      <div class="ringwrap">
+        <svg width="300" height="300" viewBox="0 0 300 300">
+          <!-- outer: time, 102 of 120 min; r=136, C=854.5 -->
+          <circle cx="150" cy="150" r="136" fill="none" stroke="#2c2724" stroke-width="16"/>
+          <circle id="tRing" cx="150" cy="150" r="136" fill="none" stroke="#ffb38a" stroke-width="16" stroke-linecap="round"
+                  stroke-dasharray="726.3 854.5" transform="rotate(-90 150 150)"/>
+          <!-- inner: stop-loss used, 38 of 100 bb; r=110, C=691.2 -->
+          <circle cx="150" cy="150" r="110" fill="none" stroke="#2c2724" stroke-width="12"/>
+          <circle id="sRing" cx="150" cy="150" r="110" fill="none" stroke="#e6dccf" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="262.7 691.2" transform="rotate(-90 150 150)"/>
+        </svg>
+        <div class="center">
+          <div class="t"><span id="tH">1</span><small>h</small><span id="tM">42</span><small>m</small></div>
+          <div class="s">of 2 h you planned</div>
+          <div class="s2" id="tGo">18 min to go</div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="h"><b>Result over the session</b><span>dots = big pots lost</span></div>
+        <svg width="484" height="112" viewBox="0 0 484 112">
+          <line x1="0" y1="22" x2="484" y2="22" stroke="#3a342f" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="0" y1="100" x2="484" y2="100" stroke="#e6dccf" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="6 5"/>
+          <text x="484" y="94" text-anchor="end">stop-loss −100 bb</text>
+          <text x="484" y="16" text-anchor="end">0 bb</text>
+          <polyline id="cLine" fill="none" stroke="#e6dccf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points=""/>
+          <line id="cLead" x1="0" y1="0" x2="484" y2="0" stroke="#3a342f" stroke-width="1.5" stroke-dasharray="2 5"/>
+          <g id="cDots"></g>
+          <circle id="cNow" cx="0" cy="0" r="6" fill="#1e1b18" stroke="#e6dccf" stroke-width="2.2"/>
+        </svg>
+        <div class="ax"><span style="left:0">20:14</span><span style="left:50%;transform:translateX(-50%)">21:14</span><span id="axNow" style="left:85%;transform:translateX(-50%)">now 21:56</span><span style="right:0">22:14</span></div>
+      </div>
+      <div class="legend">
+        <div class="lg"><div class="k"><i style="background:var(--acc)"></i>Time</div><div class="v"><span id="lgTime">85%</span><small>of plan</small></div></div>
+        <div class="lg"><div class="k"><i style="background:var(--cream)"></i>Stop-loss</div><div class="v"><span id="lgStop">−38</span><small>/ −100 bb</small></div></div>
+        <div class="lg"><div class="k"><i style="background:var(--text-3)"></i>Hands</div><div class="v"><span id="lgHands">486</span><small>4 tables</small></div></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div class="h"><b>How it's going</b><span id="sigCount">3 signals in the last hour</span></div>
+        <div class="sig">
+          <div class="si" id="sig1"><div class="ic" data-i="trend"></div>
+            <div class="tx"><div class="al"><b>3 big pots lost in 20 minutes</b><span>−61 bb across them, two of them all-in as the favourite</span></div>
+              <div class="qt"><b>2 big pots lost so far</b><span>−42 bb across them. Three in 20 minutes raises a signal</span></div></div><em>21:50</em></div>
+          <div class="si" id="sig2"><div class="ic" data-i="watch"></div>
+            <div class="tx"><div class="al"><b>Playing 40% faster than your usual pace</b><span>Average 4.1 s per decision, usually 6.9 s</span></div>
+              <div class="qt"><b>Pace close to your usual</b><span>Average 6.1 s per decision, usually 6.9 s</span></div></div><em>21:53</em></div>
+          <div class="si" id="sig3"><div class="ic" data-i="bars"></div>
+            <div class="tx"><div class="al"><b>VPIP up from 24 to 33 this hour</b><span>You are playing more hands than your plan for NL50</span></div>
+              <div class="qt"><b>VPIP 29 this hour</b><span>A little above your usual 24 for NL50</span></div></div><em>21:55</em></div>
+        </div>
+        <div class="nudgebox">
+          <div class="nudge" id="nudge">
+            <p>A short pause usually helps. Your best sessions this month had a break around the 90-minute mark.</p>
+            <span class="ghost">Not now</span>
+            <span class="btn" id="takeBreak">Take a 10-minute break</span>
+          </div>
+          <div class="steady" id="steady"><div class="ic" data-i="check"></div><p id="steadyTx">All steady. Tiltguard will tell you when a pause would help.</p></div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="card bank">
+          <div class="h"><b>Bankroll</b><span>40 buy-in rule</span></div>
+          <div class="num">$2,340<small>46.8 buy-ins at NL50</small></div>
+          <div class="scale"><div class="fill" style="width:44.7%"></div><div class="pin" style="left:44.7%"></div></div>
+          <div class="ticks">
+            <span style="left:0;transform:none;text-align:left"><b>NL25</b>$1,000</span>
+            <span style="left:33.3%"><b>NL50</b>$2,000</span>
+            <span style="left:100%;transform:translateX(-100%);text-align:right"><b>NL100</b>$4,000</span>
+          </div>
+          <div class="rule"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffb38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg>Move down to NL25 if the bankroll drops below $2,000. $340 of room left.</div>
+        </div>
+        <div class="card week">
+          <div class="h"><b>This week</b><span>Nov 23–29</span></div>
+          <div class="days" id="weekDays"></div>
+          <div class="wsum"><b id="wkCount">4 of 5</b> planned sessions · <b id="wkTime">5 h 17 m</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BREAK ===================== -->
+  <section class="screen" id="s-break">
+    <div class="card breakcard">
+      <div class="calmring">
+        <svg width="460" height="460" viewBox="0 0 460 460">
+          <!-- r=196, C=1231.5; the peach arc is the time that is left -->
+          <circle cx="230" cy="230" r="196" fill="none" stroke="#2c2724" stroke-width="17"/>
+          <circle id="bRing" cx="230" cy="230" r="196" fill="none" stroke="#ffb38a" stroke-width="17" stroke-linecap="round"
+                  stroke-dasharray="788.2 1231.5" transform="rotate(39.6 230 230)"/>
+          <circle id="bDisc" cx="230" cy="230" r="148" fill="#272320"/>
+        </svg>
+        <div class="center">
+          <div class="t" id="bTime">6:24</div>
+          <div class="s" id="bSub">left of your 10 minutes</div>
+          <div class="s2" id="bPhase">Breathe out</div>
+        </div>
+      </div>
+      <div class="away">
+        <span class="live"><i></i>Session paused at 1 h 42 m</span>
+        <div class="big" id="bHead">Ten minutes away<br>from the table.</div>
+        <p class="lead" id="bLead">Sit out at your tables first. The session clock waits for you, and nothing is lost by coming back slower.</p>
+        <div class="todo">
+          <div class="si"><div class="ic" data-i="stretch"></div><div class="tx"><b>Stand up and stretch</b><span>Shoulders, neck and wrists</span></div><div class="ck on" id="bCk1" data-i="tick"></div></div>
+          <div class="si"><div class="ic" data-i="glass"></div><div class="tx"><b>Drink a glass of water</b><span>Leave the phone on the desk</span></div><div class="ck" id="bCk2" data-i="tick"></div></div>
+          <div class="si"><div class="ic" data-i="eye"></div><div class="tx"><b>Look at something far away</b><span>Twenty seconds rests your eyes</span></div><div class="ck" id="bCk3" data-i="tick"></div></div>
+        </div>
+        <div class="acts"><span class="btn quiet" id="bBack">I'm back</span><span class="ghost dim">End the session for tonight</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SESSIONS ===================== -->
+  <section class="screen" id="s-sessions">
+    <div class="card cal">
+      <div class="h"><b>Your last five weeks</b><span class="pager"><i data-i="left" data-size="14"></i>Oct 26 – Nov 29<i data-i="rightc" data-size="14"></i></span></div>
+      <div class="hd"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div id="calWeeks" style="display:contents"></div>
+      <div class="key">
+        <span><i class="bub" style="width:14px;height:14px"></i>Bigger circle, longer session</span>
+        <span><span class="two"><i class="bub" style="width:8px;height:8px"></i><i class="bub" style="width:14px;height:14px"></i></span>Two circles, a break in between</span>
+        <span><i class="bub plan" style="width:14px;height:14px;border-width:1.5px"></i>Planned</span>
+      </div>
+    </div>
+    <div class="slist">
+      <div id="sCards" style="display:contents"></div>
+      <div class="card sum">
+        <div class="h"><b>Five weeks in short</b><span>habits, not winnings</span></div>
+        <div class="tiles">
+          <div class="lg"><div class="k"><i style="background:var(--cream)"></i>Sessions</div><div class="v" id="stCount">21</div></div>
+          <div class="lg"><div class="k"><i style="background:var(--acc)"></i>Breaks taken</div><div class="v" id="stBreaks">5</div></div>
+          <div class="lg"><div class="k"><i style="background:var(--text-3)"></i>Over your plan</div><div class="v" id="stOver">1</div></div>
+        </div>
+        <p id="stLine"><b>19 of 20</b> finished sessions stayed inside your plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BANKROLL ===================== -->
+  <section class="screen" id="s-bankroll">
+    <div class="card roll">
+      <div class="h"><b>Bankroll</b><span>this year</span></div>
+      <div class="num"><span id="kNum">$2,340</span><small id="kSub">46.8 buy-ins at NL50</small></div>
+      <svg class="chart" width="714" height="456" viewBox="0 0 714 456">
+        <line x1="0" y1="167.5" x2="714" y2="167.5" stroke="#e6dccf" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="6 5"/>
+        <line x1="0" y1="420" x2="714" y2="420" stroke="#3a342f" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="0" y="158">NL50 from $2,000</text>
+        <text x="714" y="411" text-anchor="end">NL25 from $1,000</text>
+        <g id="kMonths"></g>
+        <polyline id="kLine" fill="none" stroke="#e6dccf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points=""/>
+        <circle id="kUpDot" cx="0" cy="0" r="4.5" fill="#e6dccf"/>
+        <text id="kUpTxt" x="0" y="0" text-anchor="end">moved up to NL50</text>
+        <circle id="kDot" cx="0" cy="0" r="7" fill="#ffb38a" stroke="#1e1b18" stroke-width="3"/>
+        <text id="kDotTxt" x="0" y="0" text-anchor="end">today</text>
+      </svg>
+      <div class="rule"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffb38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg><span id="kNote">Right stake for your bankroll. You are $340 above the line where Tiltguard asks you to move down.</span></div>
+    </div>
+    <div class="card ladder">
+      <div class="h"><b>Stake ladder</b><span>40 buy-in rule</span></div>
+      <div class="rungs">
+        <div class="hi" id="kHi" style="top:106px"></div>
+        <div class="rung" data-st="NL100"><span class="nm">NL100</span><span class="fr">from $4,000</span><span class="st"></span></div>
+        <div class="rung" data-st="NL50"><span class="nm">NL50</span><span class="fr">from $2,000</span><span class="st"></span></div>
+        <div class="rung" data-st="NL25"><span class="nm">NL25</span><span class="fr">from $1,000</span><span class="st"></span></div>
+        <div class="rung" data-st="NL10"><span class="nm">NL10</span><span class="fr">from $400</span><span class="st"></span></div>
+      </div>
+      <div class="moves">
+        <div class="rule"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffb38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg><span id="kUp">Move up to NL100 at $4,000. $1,660 to go.</span></div>
+        <div class="rule"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffb38a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg><span id="kDown">Move down to NL25 below $2,000. $340 of room left.</span></div>
+      </div>
+      <div class="setrule">
+        <div class="tx"><b>Buy-ins per stake</b><span>More is safer, fewer moves up sooner</span></div>
+        <div class="step"><span data-i="minus" data-size="16"></span></div><div class="val">40</div><div class="step"><span data-i="plus" data-size="16"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LIMITS ===================== -->
+  <section class="screen" id="s-limits">
+    <div class="card lim">
+      <div class="hd"><div class="ic" data-i="clock"></div><b>Session length</b><div class="step"><span data-i="minus" data-size="16"></span><span data-i="plus" data-size="16"></span></div></div>
+      <div class="val">2 h<small>per session</small></div>
+      <div class="scale"><div class="fill" style="width:85%"></div><div class="pin" style="left:85%"></div></div>
+      <div class="cap"><span>1 h 42 m used tonight</span><span>18 min left</span></div>
+      <p>When time is up Tiltguard asks you to stop, then asks again every 10 minutes.</p>
+    </div>
+    <div class="card lim">
+      <div class="hd"><div class="ic" data-i="shield"></div><b>Stop-loss</b><div class="step"><span data-i="minus" data-size="16"></span><span data-i="plus" data-size="16"></span></div></div>
+      <div class="val">100 bb<small>one buy-in · $50 at NL50</small></div>
+      <div class="scale"><div class="fill" style="width:38%"></div><div class="pin" style="left:38%"></div></div>
+      <div class="cap"><span>38 bb used tonight</span><span>62 bb left</span></div>
+      <p>When you reach it the session ends and Tiltguard rests until tomorrow.</p>
+    </div>
+    <div class="card lim">
+      <div class="hd"><div class="ic" data-i="calendar"></div><b>Sessions a week</b><div class="step"><span data-i="minus" data-size="16"></span><span data-i="plus" data-size="16"></span></div></div>
+      <div class="val">5<small>sessions, Monday to Sunday</small></div>
+      <div class="dots"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub now"></i><i class="bub plan"></i></div>
+      <div class="cap"><span>4 this week, tonight included</span><span>1 left</span></div>
+      <p>After the fifth, Tiltguard will not start another session until Monday.</p>
+    </div>
+    <div class="card lim">
+      <div class="hd"><div class="ic" data-i="card"></div><b>Deposit limit</b><div class="step"><span data-i="minus" data-size="16"></span><span data-i="plus" data-size="16"></span></div></div>
+      <div class="val">$300<small>a month</small></div>
+      <div class="scale"><div class="fill" style="width:33.3%"></div><div class="pin" style="left:33.3%"></div></div>
+      <div class="cap"><span>$100 logged in November</span><span>$200 left</span></div>
+      <p>You log each deposit with one tap. Tiltguard cannot see your cashier.</p>
+    </div>
+    <div class="card lock">
+      <div class="ic" data-i="lock"></div>
+      <div class="tx"><b>Lowering a limit works at once. Raising one takes 24 hours.</b><span>A limit you set with a clear head should not be undone in a bad moment. For a hard block, set limits in your poker room's account too.</span></div>
+      <span class="pill">No changes pending</span>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section class="screen" id="s-settings">
+    <div class="card">
+      <div class="h"><b>Nudges and sessions</b><span>how Tiltguard talks to you</span></div>
+      <div class="rows">
+        <div class="row"><div class="ic" data-i="heart"></div><div class="tx"><b>Check-in before a session</b><span>Three quick questions: sleep, mood, time you have</span></div><div class="tog on"><i></i></div></div>
+        <div class="row"><div class="ic" data-i="bars"></div><div class="tx"><b>Suggest a break after</b><span>Fewer signals means an earlier nudge</span></div><div class="step"><span data-i="minus" data-size="16"></span></div><div class="val">3 signals</div><div class="step"><span data-i="plus" data-size="16"></span></div></div>
+        <div class="row"><div class="ic" data-i="clock"></div><div class="tx"><b>Break length</b><span>The session clock pauses while you are away</span></div><div class="seg"><span>5 min</span><span class="on">10 min</span><span>15 min</span></div></div>
+        <div class="row"><div class="ic" data-i="bell"></div><div class="tx"><b>Desktop notification</b><span>Nudges also appear as a system notification with a soft chime</span></div><div class="tog on"><i></i></div></div>
+        <div class="row"><div class="ic" data-i="coin"></div><div class="tx"><b>Show results in</b><span>Big blinds keep the stake out of your head</span></div><div class="seg"><span class="on">bb</span><span>$</span></div></div>
+        <div class="row"><div class="ic" data-i="power"></div><div class="tx"><b>Open when the computer starts</b><span>Tiltguard waits quietly in the tray</span></div><div class="tog"><i></i></div></div>
+      </div>
+    </div>
+    <div class="setcol">
+      <div class="card">
+        <div class="h"><b>Hand histories</b><span>optional, for signals and results</span></div>
+        <div class="rows">
+          <div class="row"><div class="ic" data-i="folder"></div><div class="tx"><b>888poker</b><span>Read while you play</span></div><span class="pill acc">Live</span></div>
+          <div class="row"><div class="ic" data-i="folder"></div><div class="tx"><b>Winamax</b><span>Read while you play</span></div><span class="pill acc">Live</span></div>
+          <div class="row"><div class="ic" data-i="folder"></div><div class="tx"><b>GGPoker</b><span>Tools beside the client are not allowed here</span></div><span class="pill">After the session</span></div>
+          <div class="row"><div class="ic dim" data-i="plus"></div><div class="tx"><b>Add a room</b><span>Point Tiltguard at the folder where the client saves hands</span></div></div>
+        </div>
+        <p class="note">Rules checked 27 Nov 2026. They change, so read your room's own rules before you turn Live on.</p>
+      </div>
+      <div class="card data">
+        <div class="h"><b>Your data</b><span>stored on this computer</span></div>
+        <div class="lead"><div class="ic" data-i="lock"></div><div class="tx"><b>Everything stays on this PC</b><span>No account, no cloud, no telemetry</span></div></div>
+        <div class="lead"><div class="ic" data-i="eyeoff"></div><div class="tx"><b>Hands off the poker client</b><span>No screen reading, no overlay, no clicks, no advice on a hand</span></div></div>
+        <div class="acts"><span class="btn quiet">Export as CSV</span><span class="ghost dim">Delete everything</span><em>Tiltguard 1.0.0 · MIT</em></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="cursor" id="cursor" viewBox="0 0 20 24"><path d="M2 1.5v17.2l4.6-4.1 3.1 6.9 2.9-1.3-3.1-6.8h6.3z" fill="#fff" stroke="#141210" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="foot">
+  <span><b>Self-limits</b> 2 h per session · 5 sessions a week · deposits $300 a month</span>
+  <span class="dotsep"></span>
+  <span><b>Need to talk?</b> BeGambleAware · GamCare · 1-800-GAMBLER</span>
+</div>
+
+<script>
+const params = new URLSearchParams(location.hash.slice(1));
+const SCREEN = params.get('screen') || 'today';
+const DEMO = params.get('demo') || '';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+const pad = n => String(n).padStart(2, '0');
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+const MINUS = '−';
+const mix = (a, b, p) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], p))).join(',')})`;
+
+/* ---------- icons (line, 1.6 stroke, 18 px box) ---------- */
+const P = {
+  trend: '<path d="M2 5l5 5 3-3 6 6"/><path d="M12 13h4v-4"/>',
+  watch: '<circle cx="9" cy="10" r="6"/><path d="M9 10l3-2.5M7 2h4"/>',
+  bars: '<path d="M3 15V9M9 15V5M15 15V2"/>',
+  check: '<path d="M4 9.5l3.2 3.2L14 5.8"/>',
+  tick: '<path d="M5 9.4l2.7 2.7L13 6.6"/>',
+  stretch: '<circle cx="9" cy="3.4" r="1.7"/><path d="M3.5 6.5 9 8l5.5-1.5M9 8v4M6 16.5l3-4.5 3 4.5"/>',
+  glass: '<path d="M4.8 2.5h8.4l-1.1 13H5.9z"/><path d="M5.3 8h7.4"/>',
+  eye: '<path d="M1.8 9S4.5 4.5 9 4.5 16.2 9 16.2 9 13.5 13.5 9 13.5 1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2"/>',
+  eyeoff: '<path d="M1.8 9S4.5 4.5 9 4.5 16.2 9 16.2 9 13.5 13.5 9 13.5 1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2"/><path d="M3.5 15 14.5 3"/>',
+  clock: '<circle cx="9" cy="9" r="6.5"/><path d="M9 5.3V9l2.6 1.6"/>',
+  shield: '<path d="M9 2l5.5 2v4.6c0 3.3-2.3 5.7-5.5 6.9-3.2-1.2-5.5-3.6-5.5-6.9V4z"/>',
+  calendar: '<rect x="2.5" y="3.5" width="13" height="12" rx="2.5"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/>',
+  card: '<rect x="2" y="4" width="14" height="10.5" rx="2.5"/><path d="M2 7.8h14M5 11.4h3"/>',
+  lock: '<rect x="3.5" y="8" width="11" height="7.5" rx="2"/><path d="M6 8V6a3 3 0 0 1 6 0v2"/>',
+  folder: '<path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h3.2l1.6 1.8h6.2A1.5 1.5 0 0 1 16 7.3v6.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13.5z"/>',
+  bell: '<path d="M4.5 12.5V8a4.5 4.5 0 0 1 9 0v4.5l1.2 1.6H3.3z"/><path d="M7.5 16.2h3"/>',
+  heart: '<path d="M9 15S2.5 11.2 2.5 6.9A3.3 3.3 0 0 1 9 5.6a3.3 3.3 0 0 1 6.5 1.3C15.5 11.2 9 15 9 15z"/>',
+  power: '<path d="M9 2.5v6"/><path d="M5.2 5a6 6 0 1 0 7.6 0"/>',
+  coin: '<circle cx="9" cy="9" r="6.5"/><path d="M9 5.2v7.6M11.2 7.3c-.4-.6-1.2-1-2.2-1-1.3 0-2.1.6-2.1 1.5 0 2 4.4 1 4.4 3 0 .9-.9 1.5-2.2 1.5-1 0-1.9-.4-2.3-1.1"/>',
+  sliders: '<path d="M3 5.5h5.5M12.5 5.5H15M3 12.5h2.5M9.5 12.5H15"/><circle cx="10.5" cy="5.5" r="2"/><circle cx="7.5" cy="12.5" r="2"/>',
+  minus: '<path d="M4.5 9h9"/>',
+  plus: '<path d="M4.5 9h9M9 4.5v9"/>',
+  left: '<path d="M11 4.5 6.5 9l4.5 4.5"/>',
+  rightc: '<path d="M7 4.5 11.5 9 7 13.5"/>',
+};
+const icon = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+$$('[data-i]').forEach(e => { e.innerHTML = icon(e.dataset.i, +(e.dataset.size || (e.classList.contains('ck') ? 14 : 18))); });
+
+/* ---------- which screen ---------- */
+$$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + SCREEN));
+$$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.s === (SCREEN === 'break' ? 'today' : SCREEN)));
+$('.gear').classList.toggle('on', SCREEN === 'settings');
+addEventListener('hashchange', () => location.reload());
+
+/* =====================================================================
+   DATA (one source for every screen, so the numbers agree)
+   ===================================================================== */
+/* sessions of the last five weeks: minutes per sitting (two values = a break in between), result in bb */
+const SESSIONS = [
+  ['2026-10-26', [75], 22], ['2026-10-27', [54], -18], ['2026-10-29', [85, 30], 41], ['2026-10-31', [96], -35],
+  ['2026-11-02', [110], 12], ['2026-11-04', [48], -100], ['2026-11-05', [90], 27], ['2026-11-07', [92, 28], 58], ['2026-11-08', [66], 9],
+  ['2026-11-10', [120], -44], ['2026-11-11', [35], 6], ['2026-11-13', [88, 20], 19], ['2026-11-15', [102], 33],
+  ['2026-11-16', [80], -27], ['2026-11-17', [132], -71], ['2026-11-19', [90, 30], 64], ['2026-11-21', [58], 15],
+  ['2026-11-23', [62], -22], ['2026-11-25', [88, 24], 31], ['2026-11-26', [41], 12], ['2026-11-27', [102], -38],
+].map(([d, parts, bb]) => ({ d, parts, bb, min: parts.reduce((a, b) => a + b, 0) }));
+const TODAY = '2026-11-27', PLANNED = '2026-11-28', PLAN_MIN = 120, WEEK_LIMIT = 5;
+const byDate = Object.fromEntries(SESSIONS.map(s => [s.d, s]));
+const dia = m => Math.round(4.06 * Math.sqrt(m));          // bubble diameter in px
+const hm = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)} m`;
+const iso = dt => `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+const addDays = (s, n) => { const dt = new Date(s + 'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate() + n); return dt; };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function bubbles(date) {            // small sitting on top, like the approved week strip
+  const s = byDate[date];
+  if (!s) return date === PLANNED ? '<i class="bub plan" style="width:26px;height:26px"></i>' : '';
+  return [...s.parts].reverse().map(m => `<i class="bub${date === TODAY ? ' now' : ''}" style="width:${dia(m)}px;height:${dia(m)}px"></i>`).join('');
+}
+
+/* ---------- today: week strip ---------- */
+(function week() {
+  const start = '2026-11-23', L = 'MTWTFSS';
+  let done = 0, min = 0, html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = iso(addDays(start, i)), s = byDate[d];
+    if (s) { done++; min += s.min; }
+    html += `<div class="day${d === TODAY ? ' today' : ''}">${bubbles(d)}<span>${L[i]}</span></div>`;
+  }
+  $('#weekDays').innerHTML = html;
+  $('#wkCount').textContent = `${done} of ${WEEK_LIMIT}`;
+  $('#wkTime').textContent = hm(min);
+})();
+
+/* ---------- sessions: calendar, cards, summary ---------- */
+(function sessions() {
+  let html = '';
+  for (let w = 0; w < 5; w++) {
+    html += '<div class="wk">';
+    for (let i = 0; i < 7; i++) {
+      const dt = addDays('2026-10-26', w * 7 + i), d = iso(dt), n = dt.getUTCDate();
+      const lab = (w === 0 && i === 0) || n === 1 ? `<small>${MON[dt.getUTCMonth()]}</small>${n}` : n;
+      html += `<div class="day${d === TODAY ? ' today' : ''}">${bubbles(d)}<span>${lab}</span></div>`;
+    }
+    html += '</div>';
+  }
+  $('#calWeeks').innerHTML = html;
+
+  const NOTE = {
+    '2026-11-26': ['Ended early, your call', ''], '2026-11-25': ['Break at 1 h 28 m', 'acc'], '2026-11-23': ['Stopped after 2 signals', ''],
+  };
+  const TABLES = { '2026-11-26': 4, '2026-11-25': 4, '2026-11-23': 3 };
+  $('#sCards').innerHTML = ['2026-11-26', '2026-11-25', '2026-11-23'].map(d => {
+    const s = byDate[d], dt = addDays(d, 0);
+    return `<div class="card scard"><div class="bcol">${bubbles(d)}</div>
+      <div class="tx"><b>${DOW[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]}</b><span>${hm(s.min)} · NL50 · ${TABLES[d]} tables</span><em class="pill ${NOTE[d][1]}">${NOTE[d][0]}</em></div>
+      <div class="res">${s.bb < 0 ? MINUS + -s.bb : '+' + s.bb}<small>bb</small></div></div>`;
+  }).join('');
+
+  const fin = SESSIONS.filter(s => s.d !== TODAY);
+  const over = fin.filter(s => s.min > PLAN_MIN).length;
+  $('#stCount').textContent = SESSIONS.length;
+  $('#stBreaks').textContent = SESSIONS.filter(s => s.parts.length > 1).length;
+  $('#stOver').textContent = over;
+  $('#stLine').innerHTML = `<b>${fin.length - over} of ${fin.length}</b> finished sessions stayed inside your plan.`;
+})();
+
+/* =====================================================================
+   TODAY: everything on the session card follows one value, minutes played
+   ===================================================================== */
+const T = { plan: 120, start: 20 * 60 + 14, stop: 100, hands: 486, now: 102 };
+const RES = [[0, 0], [10, 6], [20, 12], [30, 4], [40, 15], [50, 18], [60, 9], [70, 14], [76, -6], [80, -2], [86, -24], [92, -20], [96, -39], [102, -38]];
+const BIG = [76, 86, 96];            // minutes of the three big pots lost (21:30, 21:40, 21:50)
+const SIGT = [96, 99, 101];          // minutes when the signals arrive (21:50, 21:53, 21:55)
+const CX = 484 / 120, cy = bb => 22 - .78 * bb;
+const clock = m => `${Math.floor(m / 60)}:${pad(Math.floor(m % 60))}`;
+function bbAt(m) {
+  for (let i = 1; i < RES.length; i++) { const [m0, b0] = RES[i - 1], [m1, b1] = RES[i]; if (m <= m1) return lerp(b0, b1, (m - m0) / (m1 - m0)); }
+  return RES[RES.length - 1][1];
+}
+function drawToday(min, nudge = 1) {
+  const w = Math.floor(min + 1e-6), left = T.plan - w;
+  $('#tH').textContent = Math.floor(w / 60); $('#tM').textContent = pad(w % 60);
+  $('#tGo').textContent = `${left} min to go`;
+  $('#tRing').setAttribute('stroke-dasharray', `${(min / T.plan * 854.5).toFixed(1)} 854.5`);
+  const bb = bbAt(min), used = clamp(-bb / T.stop);
+  $('#sRing').setAttribute('stroke-dasharray', `${(used * 691.2).toFixed(1)} 691.2`);
+  $('#sRing').style.opacity = used > .004 ? 1 : 0;
+
+  const pts = RES.filter(p => p[0] <= min).map(p => [p[0] * CX, cy(p[1])]);
+  const cur = [min * CX, cy(bb)];
+  if (pts[pts.length - 1][0] < cur[0] - .01) pts.push(cur);
+  $('#cLine').setAttribute('points', pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
+  for (const [k, v] of [['x1', cur[0]], ['y1', cur[1]], ['y2', cur[1]]]) $('#cLead').setAttribute(k, v.toFixed(1));
+  $('#cNow').setAttribute('cx', cur[0].toFixed(1)); $('#cNow').setAttribute('cy', cur[1].toFixed(1));
+  $('#cDots').innerHTML = BIG.filter(m => m <= min).map(m =>
+    `<circle cx="${(m * CX).toFixed(1)}" cy="${cy(bbAt(m)).toFixed(1)}" r="${(4.5 * ease(clamp((min - m) / .5))).toFixed(2)}" fill="#ffb38a"/>`).join('');
+  $('#axNow').style.left = (cur[0] / 484 * 100).toFixed(2) + '%';
+  $('#axNow').textContent = 'now ' + clock(T.start + w);
+
+  const r = Math.round(bb);
+  $('#lgTime').textContent = Math.round(min / T.plan * 100) + '%';
+  $('#lgStop').textContent = r < 0 ? MINUS + -r : r > 0 ? '+' + r : '0';
+  $('#lgHands').textContent = Math.round(T.hands * min / T.now);
+
+  let n = 0;
+  SIGT.forEach((m, i) => {          // a row is quiet until its signal arrives, then it lights up
+    const a = ease(clamp((min - m) / .7)), el = $('#sig' + (i + 1));
+    el.querySelector('.al').style.opacity = a; el.querySelector('.qt').style.opacity = 1 - a;
+    el.querySelector('em').style.opacity = a;
+    el.querySelector('.ic').style.color = mix([124, 114, 104], [255, 179, 138], a);
+    if (min >= m) n++;
+  });
+  $('#sigCount').textContent = n ? `${n} signal${n > 1 ? 's' : ''} in the last hour` : 'all steady';
+  $('#steadyTx').textContent = n ? 'Keeping an eye on it. Three signals and Tiltguard suggests a pause.' : 'All steady. Tiltguard will tell you when a pause would help.';
+  $('#nudge').style.opacity = nudge; $('#steady').style.opacity = 1 - nudge;
+}
+drawToday(T.now, 1);
+
+/* =====================================================================
+   BREAK: seconds left of 600, breathing phase 0..1 (in for 40 %, out for 60 %)
+   ===================================================================== */
+const BC = 2 * Math.PI * 196;
+function drawBreak(left, ph, checks) {
+  const rem = clamp(left / 600), s = Math.ceil(left - 1e-6), done = s <= 0;
+  const ring = $('#bRing');
+  ring.setAttribute('stroke-dasharray', `${(rem * BC).toFixed(1)} ${BC.toFixed(1)}`);
+  ring.setAttribute('transform', `rotate(${(-90 + 360 * (1 - rem)).toFixed(2)} 230 230)`);
+  ring.style.opacity = rem > .003 ? 1 : 0;
+  const sc = done ? .86 : ph < .4 ? lerp(.86, 1, ease(ph / .4)) : lerp(1, .86, ease((ph - .4) / .6));
+  $('#bDisc').setAttribute('r', (148 * sc).toFixed(1));
+  $('#bTime').textContent = `${Math.floor(s / 60)}:${pad(s % 60)}`;
+  $('#bSub').textContent = done ? 'ten minutes, done' : 'left of your 10 minutes';
+  $('#bPhase').textContent = done ? 'Well done' : ph < .4 ? 'Breathe in' : 'Breathe out';
+  [1, 2, 3].forEach(i => $('#bCk' + i).classList.toggle('on', checks >= i));
+  $('#bHead').innerHTML = done ? "Break's over.<br>Ready when you are." : 'Ten minutes away<br>from the table.';
+  $('#bLead').textContent = done
+    ? 'The session clock starts again when you do. You still have 18 minutes of your plan, or you can stop here.'
+    : 'Sit out at your tables first. The session clock waits for you, and nothing is lost by coming back slower.';
+  const b = $('#bBack'); b.classList.toggle('quiet', !done); b.textContent = done ? 'Back to the session' : "I'm back";
+}
+drawBreak(384, .7, 1);
+
+/* =====================================================================
+   BANKROLL: chart of the year, the ladder, and the demo that moves down a level
+   ===================================================================== */
+const BANK = [[1, 1150], [15, 1210], [32, 1180], [46, 1290], [60, 1370], [74, 1340], [91, 1470], [105, 1560], [121, 1640], [135, 1610], [152, 1790],
+  [166, 1880], [180, 2000], [182, 2010], [196, 2120], [213, 2060], [227, 2030], [244, 2140], [258, 2260], [274, 2210], [288, 2330], [299, 2243],
+  [305, 2248], [319, 2358], [330, 2359], [331, 2340]];                        // [day of year, $]
+const FUTURE = [[331, 2340], [335, 2290], [339, 2205], [344, 2120], [349, 2060], [353, 1990], [357, 1960]];   // demo only
+const LADDER = [['NL100', 4000, 100], ['NL50', 2000, 50], ['NL25', 1000, 25], ['NL10', 400, 10]];
+const kx = d => (d - 1) / 364 * 714, ky = v => 420 - (v - 1000) * .2525;
+$('#kMonths').innerHTML = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335].map((d, i) => `<text x="${kx(d).toFixed(1)}" y="446">${MON[i]}</text>`).join('');
+$('#kUpDot').setAttribute('cx', kx(180)); $('#kUpDot').setAttribute('cy', ky(2000));
+$('#kUpTxt').setAttribute('x', kx(180) - 12); $('#kUpTxt').setAttribute('y', ky(2000) - 12);
+function drawBank(p, slide) {        // p 0..1 along FUTURE, slide 0..1 (already eased) moves the highlight from NL50 to NL25
+  const f = p * (FUTURE.length - 1), i = Math.min(FUTURE.length - 2, Math.floor(f)), q = f - i;
+  const d = lerp(FUTURE[i][0], FUTURE[i + 1][0], q), v = lerp(FUTURE[i][1], FUTURE[i + 1][1], q);
+  const pts = BANK.concat(FUTURE.slice(1, i + 1)).map(a => [kx(a[0]), ky(a[1])]);
+  if (p > 0) pts.push([kx(d), ky(v)]);
+  $('#kLine').setAttribute('points', pts.map(a => a[0].toFixed(1) + ',' + a[1].toFixed(1)).join(' '));
+  $('#kDot').setAttribute('cx', kx(d).toFixed(1)); $('#kDot').setAttribute('cy', ky(v).toFixed(1));
+  const dt = addDays('2026-01-01', Math.round(d) - 1);
+  $('#kDotTxt').setAttribute('x', Math.min(712, kx(d) + 12).toFixed(1)); $('#kDotTxt').setAttribute('y', (ky(v) + 26).toFixed(1));
+  $('#kDotTxt').textContent = p > .001 ? `${MON[dt.getUTCMonth()]} ${dt.getUTCDate()}` : 'today';
+
+  const cur = v >= 2000 ? 1 : 2, [nm, , bi] = LADDER[cur];
+  $('#kNum').textContent = money(v);
+  $('#kSub').textContent = `${(Math.round(v) / bi).toFixed(1)} buy-ins at ${nm}`;
+  $('#kHi').style.top = (106 * (1 + slide)).toFixed(1) + 'px';
+  const lit = slide < .5 ? 1 : 2;
+  $$('.rung').forEach((r, k) => {
+    r.classList.toggle('cur', k === lit);
+    r.querySelector('.st').textContent = k === lit ? 'You are here' : '';
+  });
+  const up = LADDER[cur - 1], dn = LADDER[cur + 1];
+  $('#kUp').textContent = cur === 1 ? `Move up to ${up[0]} at ${money(up[1])}. ${money(up[1] - v)} to go.` : `Back up to ${up[0]} at ${money(up[1])}. ${money(up[1] - v)} to go.`;
+  $('#kDown').textContent = `Move down to ${dn[0]} below ${money(LADDER[cur][1])}. ${money(v - LADDER[cur][1])} of room left.`;
+  $('#kNote').textContent = cur === 1
+    ? `Right stake for your bankroll. You are ${money(v - 2000)} above the line where Tiltguard asks you to move down.`
+    : 'Moving down is the plan working, not a failure. Rebuild at NL25 and come back up at $2,000.';
+}
+drawBank(0, 0);
+
+/* =====================================================================
+   DEMOS (deterministic: window.__seek(t, dur) drives everything; no CSS animation)
+   ===================================================================== */
+const DUR = { today: 7000, break: 7000, bankroll: 6000 };
+
+/* today: hold the full state, rewind twelve minutes, then let the session run: ring, chart, signals, nudge */
+function demoToday(t) {
+  const back = ease(clamp((t - 900) / 600)), fwd = clamp((t - 1900) / 3400);
+  const min = t < 1900 ? lerp(102, 90, back) : lerp(90, 102, fwd);
+  const nudge = t < 1900 ? 1 - clamp((t - 900) / 250) : ease(clamp((t - 5300) / 400));
+  drawToday(min, nudge);
+}
+
+/* break: press the button on Today, the break screen counts ten minutes down (time-lapse), then back to the start */
+function demoBreak(t) {
+  const today = $('#s-today'), brk = $('#s-break'), btn = $('#takeBreak'), cur = $('#cursor');
+  today.style.display = brk.style.display = 'grid';
+  const r = btn.getBoundingClientRect(), stage = $('.stage').getBoundingClientRect(), box = brk.getBoundingClientRect();
+  const tx = r.left + r.width * .5 - stage.left, ty = r.top + r.height * .55 - stage.top;
+  // the break card opens as a circle from the pressed button, and closes back into it at the end
+  const open = ease(clamp((t - 1300) / 420)) * (1 - ease(clamp((t - 6300) / 420)));
+  brk.style.visibility = open > .02 ? 'visible' : 'hidden';
+  brk.style.clipPath = open >= 1 ? 'none' : `circle(${(open * 1300).toFixed(1)}px at ${(r.left + r.width / 2 - box.left).toFixed(1)}px ${(r.top + r.height / 2 - box.top).toFixed(1)}px)`;
+  const c = clamp((t - 1800) / 3400), run = Math.max(0, t - 1800);
+  drawBreak(600 * (1 - c), (run % 1700) / 1700, c > .86 ? 3 : c > .55 ? 2 : c > .24 ? 1 : 0);
+  // cursor: glide to the button, press, leave with the screen, wait at the start for the next loop
+  const g = t < 3000 ? ease(clamp((t - 150) / 800)) : 0;
+  cur.style.display = 'block';
+  cur.style.left = lerp(tx - 190, tx, g).toFixed(1) + 'px'; cur.style.top = lerp(ty + 120, ty, g).toFixed(1) + 'px';
+  cur.style.opacity = t < 3000 ? 1 - clamp((t - 1300) / 160) : clamp((t - 6760) / 100);
+  const press = t > 1050 && t < 1300;
+  btn.style.transform = press ? 'scale(.96)' : ''; btn.style.background = press ? '#f0a076' : '';
+}
+
+/* bankroll: a losing stretch takes the bankroll under 40 buy-ins, the ladder moves down a level, then rewinds */
+function demoBank(t) {
+  const back = ease(clamp((t - 5200) / 600));
+  const p = ease(clamp((t - 500) / 2400)) * (1 - back);
+  const slide = ease(clamp((t - 1730) / 600)) * (1 - ease(clamp((t - 5228) / 380)));   // half-way at 2030 and 5418 ms, the $2,000 crossings
+  drawBank(p, slide);
+}
+
+function run(t) {
+  if (DEMO === 'today') demoToday(t);
+  if (DEMO === 'break') demoBreak(t);
+  if (DEMO === 'bankroll') demoBank(t);
+}
+window.__seek = async (t, dur) => { window.__ext = true; if (DEMO) run(t); };   // the renderer takes over, the live loop stops
+if (DEMO) {
+  run(0);
+  const t0 = performance.now(), dur = DUR[DEMO] || 6000;
+  (function loop() { if (window.__ext) return; run((performance.now() - t0) % dur); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
