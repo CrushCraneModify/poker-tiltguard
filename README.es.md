@@ -9,7 +9,6 @@ Tiltguard es un guardián gratuito y de código abierto de tus sesiones y tu ban
 Los límites los pones tú, con la cabeza fría. Tiltguard te los mantiene a la vista cuando la sesión se complica: un **temporizador de sesión de póker**, un **stop-loss**, un **control del tilt** discreto y un **control de banca** que te dice qué límite puedes permitirte.
 
 [![Última versión de Tiltguard](https://img.shields.io/github/v/release/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=ffb38a&label=release)](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest)
-[![Descargas totales de Tiltguard](https://img.shields.io/github/downloads/CrushCraneModify/poker-tiltguard/total?style=flat-square&labelColor=1e1b18&color=302b27&label=downloads)](https://github.com/CrushCraneModify/poker-tiltguard/releases)
 [![Estrellas de Tiltguard en GitHub](https://img.shields.io/github/stars/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=302b27)](https://github.com/CrushCraneModify/poker-tiltguard/stargazers)
 [![Licencia MIT](https://img.shields.io/badge/license-MIT-302b27?style=flat-square&labelColor=1e1b18)](LICENSE)
 ![Windows, macOS y Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-302b27?style=flat-square&labelColor=1e1b18)

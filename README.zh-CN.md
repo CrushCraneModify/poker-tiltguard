@@ -9,7 +9,6 @@ Tiltguard 是一款免费开源的扑克牌局与资金（bankroll）守护工�
 限额由你在头脑清醒时设定。牌局打得艰难时，Tiltguard 把它们摆在你眼前：**扑克牌局计时器**、**止损线**、安静的**防上头（tilt）提醒**，以及告诉你能打哪个级别的**资金管理**。
 
 [![Tiltguard 最新版本](https://img.shields.io/github/v/release/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=ffb38a&label=release)](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest)
-[![Tiltguard 总下载量](https://img.shields.io/github/downloads/CrushCraneModify/poker-tiltguard/total?style=flat-square&labelColor=1e1b18&color=302b27&label=downloads)](https://github.com/CrushCraneModify/poker-tiltguard/releases)
 [![Tiltguard 的 GitHub 星标](https://img.shields.io/github/stars/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=302b27)](https://github.com/CrushCraneModify/poker-tiltguard/stargazers)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-302b27?style=flat-square&labelColor=1e1b18)](LICENSE)
 ![Windows、macOS 和 Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-302b27?style=flat-square&labelColor=1e1b18)

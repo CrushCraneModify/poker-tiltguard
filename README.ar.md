@@ -13,7 +13,6 @@ Tiltguard أداة مجانية ومفتوحة المصدر تحرس جلسات 
 أنت تضع الحدود ورأسك صافٍ، وTiltguard يبقيها أمام عينيك حين تصعب الجلسة: **مؤقت لجلسات البوكر**، و**حد للخسارة (stop-loss)**، و**ضبط هادئ للـ tilt**، و**متتبع للرصيد** يخبرك بالمستوى الذي تستطيع تحمّله.
 
 [![أحدث إصدار من Tiltguard](https://img.shields.io/github/v/release/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=ffb38a&label=release)](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest)
-[![إجمالي تنزيلات Tiltguard](https://img.shields.io/github/downloads/CrushCraneModify/poker-tiltguard/total?style=flat-square&labelColor=1e1b18&color=302b27&label=downloads)](https://github.com/CrushCraneModify/poker-tiltguard/releases)
 [![نجوم Tiltguard على GitHub](https://img.shields.io/github/stars/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=302b27)](https://github.com/CrushCraneModify/poker-tiltguard/stargazers)
 [![رخصة MIT](https://img.shields.io/badge/license-MIT-302b27?style=flat-square&labelColor=1e1b18)](LICENSE)
 ![Windows وmacOS وLinux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-302b27?style=flat-square&labelColor=1e1b18)

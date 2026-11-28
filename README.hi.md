@@ -9,7 +9,6 @@ Tiltguard Windows, macOS और Linux के लिए एक फ्री, ओ�
 लिमिट आप तब तय करते हैं जब दिमाग शांत होता है। जब सेशन मुश्किल हो जाता है, Tiltguard उन्हें आपकी आंखों के सामने रखता है: एक **पोकर सेशन टाइमर**, एक **stop-loss**, शांत **tilt कंट्रोल** और एक **बैंकरोल ट्रैकर** जो बताता है कि आप कौन-सा स्टेक खेल सकते हैं।
 
 [![Tiltguard का नया रिलीज़](https://img.shields.io/github/v/release/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=ffb38a&label=release)](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest)
-[![Tiltguard के कुल डाउनलोड](https://img.shields.io/github/downloads/CrushCraneModify/poker-tiltguard/total?style=flat-square&labelColor=1e1b18&color=302b27&label=downloads)](https://github.com/CrushCraneModify/poker-tiltguard/releases)
 [![GitHub पर Tiltguard के स्टार](https://img.shields.io/github/stars/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=302b27)](https://github.com/CrushCraneModify/poker-tiltguard/stargazers)
 [![MIT लाइसेंस](https://img.shields.io/badge/license-MIT-302b27?style=flat-square&labelColor=1e1b18)](LICENSE)
 ![Windows, macOS और Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-302b27?style=flat-square&labelColor=1e1b18)

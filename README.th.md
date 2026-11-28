@@ -9,7 +9,6 @@ Tiltguard คือโปรแกรมฟรีแบบโอเพนซอ�
 คุณตั้งลิมิตเองตอนที่หัวยังโล่ง แล้ว Tiltguard จะคอยวางมันไว้ตรงหน้าเมื่อเซสชันเริ่มหนัก: **ตัวจับเวลาเซสชันโป๊กเกอร์** **จุดตัดขาดทุน (stop-loss)** **ตัวช่วยคุม tilt** แบบเงียบ ๆ และ **ตัวติดตามแบงก์โรล** ที่บอกว่าคุณเล่นเดิมพันระดับไหนได้
 
 [![Tiltguard เวอร์ชันล่าสุด](https://img.shields.io/github/v/release/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=ffb38a&label=release)](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest)
-[![ยอดดาวน์โหลดรวมของ Tiltguard](https://img.shields.io/github/downloads/CrushCraneModify/poker-tiltguard/total?style=flat-square&labelColor=1e1b18&color=302b27&label=downloads)](https://github.com/CrushCraneModify/poker-tiltguard/releases)
 [![ดาวของ Tiltguard บน GitHub](https://img.shields.io/github/stars/CrushCraneModify/poker-tiltguard?style=flat-square&labelColor=1e1b18&color=302b27)](https://github.com/CrushCraneModify/poker-tiltguard/stargazers)
 [![สัญญาอนุญาต MIT](https://img.shields.io/badge/license-MIT-302b27?style=flat-square&labelColor=1e1b18)](LICENSE)
 ![Windows, macOS และ Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-302b27?style=flat-square&labelColor=1e1b18)
