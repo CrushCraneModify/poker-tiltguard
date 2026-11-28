@@ -401,3 +401,7 @@ If Tiltguard helped you leave a session on time, star the repo so another player
 <sub>Keywords: poker bankroll tracker, poker bankroll management, poker session timer, poker stop-loss, tilt control, stop tilting in poker, poker break reminder, stake ladder, 40 buy-in rule, responsible poker, free open-source poker tool for Windows, macOS and Linux.</sub>
 
 </div>
+
+---
+
+Reviewed with [Claude](https://claude.ai) — the AI assistant from Anthropic.
