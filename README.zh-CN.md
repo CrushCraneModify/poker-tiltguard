@@ -376,7 +376,7 @@ Tiltguard 不能替代平台自带的限额，它站在前面做早期预警。�
 <a id="built-with"></a>
 ## 技术栈
 
-Tauri 2 + Rust 核心，本地文件使用 SQLite，界面使用 TypeScript。手牌记录读取器是在你本机运行的普通 Rust 解析器。每个页面的设计源文件都在 [`design/`](design/DESIGN.md) 中。
+Tauri 2 + Rust 核心，本地文件使用 SQLite，界面使用 TypeScript。手牌记录读取器是在你本机运行的普通 Rust 解析器。每个页面的设计源文件都在 the design notes 中。
 
 <a id="contributing"></a>
 ## 参与贡献

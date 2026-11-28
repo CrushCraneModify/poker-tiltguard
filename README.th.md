@@ -376,7 +376,7 @@ Stop-loss คือยอดเงินที่คุณตกลงกับ�
 <a id="built-with"></a>
 ## สร้างด้วย
 
-Tauri 2 พร้อมแกนหลักเขียนด้วย Rust ใช้ SQLite เก็บไฟล์ในเครื่อง และหน้าตาโปรแกรมเขียนด้วย TypeScript ตัวอ่าน hand history เป็น parser ภาษา Rust ธรรมดาที่รันบนเครื่องของคุณ ไฟล์ดีไซน์ของทุกหน้าจออยู่ใน [`design/`](design/DESIGN.md)
+Tauri 2 พร้อมแกนหลักเขียนด้วย Rust ใช้ SQLite เก็บไฟล์ในเครื่อง และหน้าตาโปรแกรมเขียนด้วย TypeScript ตัวอ่าน hand history เป็น parser ภาษา Rust ธรรมดาที่รันบนเครื่องของคุณ ไฟล์ดีไซน์ของทุกหน้าจออยู่ใน the design notes
 
 <a id="contributing"></a>
 ## ร่วมพัฒนา

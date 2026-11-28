@@ -376,7 +376,7 @@ Not on its own, and please do not rely on it. Tiltguard is a reminder for people
 <a id="built-with"></a>
 ## Built with
 
-Tauri 2 with a Rust core, SQLite for the local file and a TypeScript interface. The hand-history readers are plain Rust parsers that run on your machine. The design source for every screen is in [`design/`](design/DESIGN.md).
+Tauri 2 with a Rust core, SQLite for the local file and a TypeScript interface. The hand-history readers are plain Rust parsers that run on your machine. The design source for every screen is in the design notes.
 
 <a id="contributing"></a>
 ## Contributing

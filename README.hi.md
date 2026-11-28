@@ -376,7 +376,7 @@ Tiltguard के डिफ़ॉल्ट 40 buy-in नियम के सा�
 <a id="built-with"></a>
 ## किससे बना है
 
-Rust कोर के साथ Tauri 2, लोकल फ़ाइल के लिए SQLite और TypeScript इंटरफ़ेस। Hand history रीडर सीधे-सादे Rust parsers हैं जो आपकी मशीन पर चलते हैं। हर स्क्रीन का डिज़ाइन सोर्स [`design/`](design/DESIGN.md) में है।
+Rust कोर के साथ Tauri 2, लोकल फ़ाइल के लिए SQLite और TypeScript इंटरफ़ेस। Hand history रीडर सीधे-सादे Rust parsers हैं जो आपकी मशीन पर चलते हैं। हर स्क्रीन का डिज़ाइन सोर्स the design notes में है।
 
 <a id="contributing"></a>
 ## योगदान

@@ -378,7 +378,7 @@ Tiltguard هو نسختك في الساعة السابعة، مكتوبةً. ت�
 <a id="built-with"></a>
 ## مبني بـ
 
-Tauri 2 مع نواة مكتوبة بـ Rust، وSQLite للملف المحلي، وواجهة بـ TypeScript. قارئات سجلات الأيدي محللات (parsers) بسيطة بلغة Rust تعمل على جهازك. مصدر تصميم كل شاشة موجود في [`design/`](design/DESIGN.md).
+Tauri 2 مع نواة مكتوبة بـ Rust، وSQLite للملف المحلي، وواجهة بـ TypeScript. قارئات سجلات الأيدي محللات (parsers) بسيطة بلغة Rust تعمل على جهازك. مصدر تصميم كل شاشة موجود في the design notes.
 
 <a id="contributing"></a>
 ## المساهمة

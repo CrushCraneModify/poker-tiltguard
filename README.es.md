@@ -376,7 +376,7 @@ No por sí solo, y por favor no dependas de él. Tiltguard es un recordatorio pa
 <a id="built-with"></a>
 ## Hecho con
 
-Tauri 2 con un núcleo en Rust, SQLite para el archivo local y una interfaz en TypeScript. Los lectores de historiales de manos son parsers sencillos en Rust que corren en tu equipo. El diseño de cada pantalla está en [`design/`](design/DESIGN.md).
+Tauri 2 con un núcleo en Rust, SQLite para el archivo local y una interfaz en TypeScript. Los lectores de historiales de manos son parsers sencillos en Rust que corren en tu equipo. El diseño de cada pantalla está en the design notes.
 
 <a id="contributing"></a>
 ## Cómo contribuir
