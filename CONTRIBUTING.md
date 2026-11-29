@@ -35,7 +35,7 @@ npm run tauri dev
 - **Signals**: say what the rule compares, the default threshold and why. A signal compares the player with their own history and nothing else.
 - **Hand-history readers**: add fixtures with invented screen names to `tests/fixtures/`, and add the room to the room list with its rule (reading during play allowed or not), a source link and the date you checked it. If you are not sure, the default is "After the session".
 - **Copy**: Tiltguard speaks calmly. No red numbers, no exclamation marks, no shaming, no promise of winnings. A session that ended early is a good session.
-- **UI** changes follow `design notes`: the rounded system face, one flat peach accent `#ffb38a`, soft cards, flat fills only, no emoji in the UI. Re-render the screenshots with `python design/render.py .`
+- **UI** changes follow `design notes`: the rounded system face, one flat peach accent `#ffb38a`, soft cards, flat fills only, no emoji in the UI. Re-render the screenshots with `re-render the screenshots`
 - No new network requests without discussion. The only automatic request is the update check.
 - Update `CHANGELOG.md` under **Unreleased**.
 
