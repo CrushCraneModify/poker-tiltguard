@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-02
+
+### Added
+- Week view: seven session rings side by side with the bankroll delta under each
+- Break rules by session length, not only by tilt signals
+
+### Changed
+- Tilt signal thresholds are per limit now, so moving up stakes does not fire false alerts
+
 ## [1.4.0] - 2026-11-29
 
 ### Added
