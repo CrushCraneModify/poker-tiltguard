@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## 1.5.1 — 05 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Tilt break reminder fires at the right time after table changes
+- Session history opens instantly with 500+ hands
+
 ## [1.5.0] - 2026-12-02
 
 ### Added
