@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## 1.5.2 — 06 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Tilt detection uses the right time window after a table switch
+- Session notes export includes hand ids
+
 ## 1.5.1 — 05 December 2026
 
 A maintenance release.
