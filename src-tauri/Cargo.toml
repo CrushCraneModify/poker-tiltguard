@@ -1,6 +1,6 @@
 [package]
 name = "tiltguard"
-version = "1.5.2"
+version = "1.5.3"
 description = "Tiltguard"
 authors = ["CrushCraneModify"]
 license = "MIT"

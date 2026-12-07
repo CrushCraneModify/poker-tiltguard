@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## 1.5.3 — 07 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Tilt break timer pauses when the session is paused
+- Session summary keeps the hand count on long nights
+
 ## 1.5.2 — 06 December 2026
 
 A maintenance release.
