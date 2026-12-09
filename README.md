@@ -15,9 +15,9 @@ You set the limits while your head is clear. Tiltguard keeps them in front of yo
 ![18+, play within your limits](https://img.shields.io/badge/18%2B-play%20within%20your%20limits-302b27?style=flat-square&labelColor=1e1b18)
 [![Tiltguard community chat](https://img.shields.io/badge/chat-Discord-302b27?style=flat-square&labelColor=1e1b18)](https://github.com/DISCORD_INVITE)
 
-<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar"><img src="https://img.shields.io/badge/Download-Windows-ffb38a?style=for-the-badge&labelColor=1e1b18" width="178" alt="Download Tiltguard poker bankroll tracker for Windows"></a>
-<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar"><img src="https://img.shields.io/badge/Download-macOS-ffb38a?style=for-the-badge&labelColor=1e1b18" width="164" alt="Download Tiltguard poker bankroll tracker for macOS"></a>
-<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar"><img src="https://img.shields.io/badge/Download-Linux-ffb38a?style=for-the-badge&labelColor=1e1b18" width="156" alt="Download Tiltguard poker bankroll tracker for Linux"></a>
+<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip"><img src="https://img.shields.io/badge/Download-Windows-ffb38a?style=for-the-badge&labelColor=1e1b18" width="178" alt="Download Tiltguard poker bankroll tracker for Windows"></a>
+<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip"><img src="https://img.shields.io/badge/Download-macOS-ffb38a?style=for-the-badge&labelColor=1e1b18" width="164" alt="Download Tiltguard poker bankroll tracker for macOS"></a>
+<a href="https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip"><img src="https://img.shields.io/badge/Download-Linux-ffb38a?style=for-the-badge&labelColor=1e1b18" width="156" alt="Download Tiltguard poker bankroll tracker for Linux"></a>
 
 **English** · [Español](README.es.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · [ไทย](README.th.md)
 
@@ -236,9 +236,9 @@ Please read your room's own rules before you use any tool, this one included. Ev
 
 | System | File | Notes |
 |---|---|---|
-| **Windows 10 / 11** (x64) | [Tiltguard-Setup-1.0.0-x64.exe](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar) | Installer. A portable build is on the releases page: [Tiltguard-1.0.0-portable-x64.zip](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar) |
-| **macOS 12+** (Apple Silicon and Intel) | [Tiltguard-1.0.0-universal.dmg](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar) | Open the disk image and drag Tiltguard to Applications |
-| **Linux** (x64) | [Tiltguard-1.0.0-x86_64.AppImage](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar) · [tiltguard_1.0.0_amd64.deb](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.rar) | Make the AppImage executable, or install the .deb |
+| **Windows 10 / 11** (x64) | [Tiltguard-Setup-1.0.0-x64.exe](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip) | Installer. A portable build is on the releases page: [Tiltguard-1.0.0-portable-x64.zip](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip) |
+| **macOS 12+** (Apple Silicon and Intel) | [Tiltguard-1.0.0-universal.dmg](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip) | Open the disk image and drag Tiltguard to Applications |
+| **Linux** (x64) | [Tiltguard-1.0.0-x86_64.AppImage](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip) · [tiltguard_1.0.0_amd64.deb](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest/download/poker-tiltguard.zip) | Make the AppImage executable, or install the .deb |
 
 **System requirements:** a 64-bit system, 4 GB of RAM and about 150 MB of disk space. No internet connection is needed after the download. Checksums are in `SHA256SUMS.txt` on the [releases page](https://github.com/CrushCraneModify/poker-tiltguard/releases/latest).
 
