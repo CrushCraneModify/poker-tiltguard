@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## 1.5.9 — 24 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Tilt break respects paused state
+- Session notes keep hand ids
+
 ## 1.5.8 — 22 December 2026
 
 A maintenance release.
