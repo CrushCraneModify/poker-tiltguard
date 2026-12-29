@@ -14,6 +14,15 @@ A maintenance release.
 - Tilt break respects paused state
 - Session notes keep hand ids
 
+## 1.5.14 — 29 December 2026
+
+A maintenance release.
+
+### Fixes
+
+- Tilt break respects paused state
+- Session notes keep hand ids
+
 ## 1.5.13 — 28 December 2026
 
 A maintenance release.
